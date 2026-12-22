@@ -1,11 +1,17 @@
 {
     "name": "dept-of-scrapyard-robotics/bmp",
-    "description": "Drive Barometric Pressure sensors from Bosch Sensortec over I2C/SPI with PHP",
+    "description": "Read BMP280 and BME280 pressure, temperature and humidity sensors over I2C or SPI with the ScrapyardIO GPIO framework.",
     "type": "library",
-    "version": "0.7.0",
+    "version": "0.12.0",
     "keywords": [
         "bmp280",
-        "framework",
+        "bme280",
+        "pressure",
+        "temperature",
+        "humidity",
+        "altitude",
+        "i2c",
+        "spi",
         "scrapyard-io"
     ],
     "license": "MIT",
@@ -17,19 +23,24 @@
         }
     ],
     "require": {
-        "php": "^8.4|^8.5|^8.6",
-        "fabricate/nuts-and-bolts": "^0.7.0",
-        "gpio/circuits": "^0.7.0",
-        "gpio/contracts": "^0.7.0",
-        "gpio/digital": "^0.7.0",
-        "gpio/i2c": "^0.7.0",
-        "gpio/spi": "^0.7.0",
-        "waveforms/contracts": "^0.7.0"
+        "php": "~8.4.27||^8.5.12",
+        "gpio/contracts": "^0.12.0",
+        "gpio/integrated-circuits": "^0.12.0",
+        "gpio/nuts-and-bolts": "^0.12.0",
+        "venusian-voyager/nuts-and-bolts": "^0.12.0",
+        "venusian-voyager/vessel": "^0.12.0"
+    },
+    "require-dev": {
+        "gpio/i2c": "^0.12.0",
+        "gpio/spi": "^0.12.0",
+        "pestphp/pest": "^5",
+        "venusian-voyager/config": "^0.12.0"
     },
     "suggest": {
-        "microscrap/i2c": "^0.7.0 - For direct linux-based I2C",
-        "microscrap/spi": "^0.7.0 - For direct linux-based SPI",
-        "microscrap/mpsse": "^0.7.0 - For I2C/SPI over an FTDI Serial-to-USB Device"
+        "gpio/i2c": "^0.12.0 - I2C connections for BMPI2CTransport",
+        "gpio/spi": "^0.12.0 - SPI connections for BMPSPITransport",
+        "microscrap/scrapyard-ftdi": "^0.12.0 - the ftdi driver: I2C and SPI on an FT232H and its kin",
+        "microscrap/scrapyard-linux": "^0.12.0 - the native driver: i2c-dev and spidev on Linux"
     },
     "autoload": {
         "psr-4": {
@@ -38,20 +49,23 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "DeptOfScrapyardRobotics\\Tests\\": "tests/"
+            "DeptOfScrapyardRobotics\\Sensors\\BMP\\Tests\\": "tests/"
         }
-    },
-    "config": {
-        "sort-packages": true
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "0.7.x-dev"
+            "dev-main": "0.12.x-dev"
         },
-        "scrapyard-io": {
+        "venusian": {
             "providers": [
-                "DeptOfScrapyardRobotics\\Sensors\\BMP\\BMPServiceProvider"
+                "DeptOfScrapyardRobotics\\Sensors\\BMP\\Providers\\BMPServiceProvider"
             ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
         }
     },
     "minimum-stability": "dev",
